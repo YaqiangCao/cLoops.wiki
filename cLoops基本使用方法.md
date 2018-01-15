@@ -32,41 +32,22 @@ run run.sh
 ## 3.参数及数据测试
 
 ## cLoops的使用：
+可以通过 ** cLoops -h ** 查看所有选项设置，下面我们讲解一下一些关键参数。    
+
+例如:
 ```     
 cLoops -f my_data.bedpe.gz -o my_data_prefix -eps 2000 -minPts 25
 ```     
 
 ### 必要参数：
 
-* -f/FNIN :
+a. -f/FNIN: 输入需要处理的[bedpe格式](http://bedtools.readthedocs.io/en/latest/content/general-usage.html)的PETs文件（gzip压缩的也可以）-f A.bedpe.gz ; 或者是技术重复或生物重复的数据 -f A.bedpe.gz,B.bedpe.gz,C.bedpe.gz
 
-##### 输入进行处理的[bedpe格式](http://bedtools.readthedocs.io/en/latest/content/general-usage.html)的PETs压缩文件
-	-f A.bedpe.gz
-##### 或者是一系列重复的bedpe格式的PETs压缩文件
-	-f A.bedpe.gz,B.bedpe.gz,C.bedpe.gz
+b. -o/FNOUT: 输出文件的前缀名 -o my_data_prefix
 
-* -o/FNOUT
+c. -eps/EPS: cDBSCAN中关键的参数，判定相邻点之间的距离参数，可以是单个值也可以是以英文逗号为分隔符的几个值; 对于ChIA-PET数据，通常使用模型自动估计 -eps 0; 但是对于富集区域宽的ChIA-PET数据，例如H3K27ac/H3K4me1 经验参数设置-eps 2000,5000；对于HiChIP或者HiC等较为稀疏的数据，通常我们设置的eps更多一点 -eps 2000,4000,6000,8000,10000;请注意，eps值越多算法需要的时间越长，原理上相当于对每个eps跑一下得到结果最后合并所有的结果。
 
-##### 输出文件的前缀名
-	-o my_data_prefix
-
-* -eps/EPS
-
-##### cDBSCAN中关键的参数，判定相邻点之间的距离参数
-##### 对于ChIA-PET数据，通常使用模型自动估计
-	-eps 0
-
-##### 但是对于富集区域宽的ChIA-PET数据，例如H3K27ac/H3K4me1
-	-eps 2000
-
-##### 对于HiChIP数据，通常我们设置一系列参数
-	-eps 2000,5000,10000
-
-* -minPts/MINPTS
-
-##### cDBSCAN中重要参数，聚类中类的最小数量
-##### 对于ChIA-PET数据，通常我们设置5
-	-minPts 5
+d. -minPts/MINPTS: cDBSCAN中重要参数，聚类中类的最小数量，通俗解释即要求一个loop中至少有几个PETs；对于ChIA-PET数据，通常我们设置 -minPts 5
 
 ##### 对于HiChIP数据，通常我们设置一系列数量
 	-minPts 10,25,50
