@@ -32,9 +32,9 @@ run run.sh
 ## 3.参数及数据测试
 
 ## cLoops的使用：
-···     
+```     
 cLoops -f my_data.bedpe.gz -o my_data_prefix -eps 2000 -minPts 25
-···  
+```     
 
 ### 必要参数：
 
