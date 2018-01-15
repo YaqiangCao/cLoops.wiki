@@ -1,10 +1,157 @@
-# cLoops
 <img src="https://github.com/YaqiangCao/cLoops/blob/master/cLoops.png" width="100%" alt="Overview">
 
 # 什么是cLoops 
-cLoops是一个快速寻找3D染色体高通量数据，例如ChIA-PET,Hi-ChIP,Hi-C,的相互作用区域的软件，相比以往类似的软件，我们的速度更快，精确度更高，不需要GPU.
+cLoops (see loops) 是一个快速寻找3D染色体高通量数据(例如ChIA-PET,Hi-ChIP,Hi-C)中高精度相互作用区域的软件，相比以往类似的软件，我们的速度更快，精确度更高，不需要GPU.
 
-**cLoops**能够产生在[washU epigenome browser](http://epigenomegateway.wustl.edu/browser/)和[juicebox](https://github.com/theaidenlab/juicebox/wiki)的结果可视化文件。也可通过[jd2washU](jd2washU),以及[jd2juice](jd2juice)，将原始PETs转化成[washU epigenome browser](http://epigenomegateway.wustl.edu/browser)的tracks，和[.hic](https://github.com/theaidenlab/juicer/wiki/Data)文件
+**cLoops**能够产生在[washU epigenome browser](http://epigenomegateway.wustl.edu/browser/)和[juicebox](https://github.com/theaidenlab/juicebox/wiki)的结果可视化文件。也可通过[jd2washU](jd2washU),以及[jd2juice](jd2juice)，将原始PETs转化成[washU epigenome browser](http://epigenomegateway.wustl.edu/browser)的tracks，和[.hic](https://github.com/theaidenlab/juicer/wiki/Data)文件。
 
 # cLoops软件流程图 
 <img src="https://github.com/YaqiangCao/cLoops/blob/master/workflow.png" width="100%" alt="Overview">
+
+## 1.安装
+在安装cLoops前， 请分别安装好依赖包：
+从github下载，安装到目的目录下，仅支持linux版本：
+````
+wget https://github.com/YaqiangCao/cLoops/archive/0.5.tar.gz -O cLoops.tar.gz
+tar xvzf cLoops.tar.gz
+cd cLoops-0.5
+python setup.py install
+```
+
+## 2.测试安装
+···
+cd examples
+run run.sh
+···
+如果测试数据处理没有报错，即可正常使用。
+
+## 3.参数及数据测试
+
+## cLoops的使用：
+···     
+cLoops -f my_data.bedpe.gz -o my_data_prefix -eps 2000 -minPts 25
+···  
+
+### 必要参数：
+
+* -f/FNIN :
+
+##### 输入进行处理的[bedpe格式](http://bedtools.readthedocs.io/en/latest/content/general-usage.html)的PETs压缩文件
+	-f A.bedpe.gz
+##### 或者是一系列重复的bedpe格式的PETs压缩文件
+	-f A.bedpe.gz,B.bedpe.gz,C.bedpe.gz
+
+* -o/FNOUT
+
+##### 输出文件的前缀名
+	-o my_data_prefix
+
+* -eps/EPS
+
+##### cDBSCAN中关键的参数，判定相邻点之间的距离参数
+##### 对于ChIA-PET数据，通常使用模型自动估计
+	-eps 0
+
+##### 但是对于富集区域宽的ChIA-PET数据，例如H3K27ac/H3K4me1
+	-eps 2000
+
+##### 对于HiChIP数据，通常我们设置一系列参数
+	-eps 2000,5000,10000
+
+* -minPts/MINPTS
+
+##### cDBSCAN中重要参数，聚类中类的最小数量
+##### 对于ChIA-PET数据，通常我们设置5
+	-minPts 5
+
+##### 对于HiChIP数据，通常我们设置一系列数量
+	-minPts 10,25,50
+
+### 可选参数：
+
+* -h/--help
+
+##### help文件查阅
+	cLoops -h
+
+* -p/CPU
+
+##### 进行数据处理的CPU数量，默认是1，表示只用一个CPU处理
+	-p 1
+##### 也可以设置成-1，启动所用CPU进行数据处理（有时会出现进程错误，谨慎选择）
+	-p -1
+
+* -c/CHROMS
+
+##### 数据处理中的染色体，默认是所有染色体上的数据。通常我们可以去除一些非常规的染色体数据，例如chr22_KI270876v1_alt，处理我们所需要的染色体数据，通常我们会设置成
+	-c chr1,chr2,chr3
+
+* -w/WASHU
+
+##### 将得到的loops转化成WashU epigenome browser可视化的文件，默认值是No
+	-w 1
+
+* -j/JUICE
+
+##### 将得到的loops转化成JuiceBox可视化的文件，默认值是No
+	-j 1
+
+* -s/TMP
+
+##### 保留数据处理中产生的中间文件，这些文件可用于[jd2washU](jd2washU),[jd2juice](jd2juice),[jd2fingerprint](jd2fingerprint]),[jd2saturation](jd2saturation)和[deloops](deloops)，默认值No
+	-s 1
+
+* -hic/HIC
+
+##### 处理HiChip或者高精度的HiC数据时，选择使用。因为在处理ChIA-PET数据和HiChIP数据，所使用得模型是不一样的，默认值是No
+	-hic 1
+
+* -cut/CUT
+
+##### 去除cDBSCAN中噪音数据点的距离，默认值是0，通过数据估计得到相应cutoff值
+	-cut 0
+
+## 测试:
+
+#### 通常我们选择[人类chr21上的数据](https://github.com/YaqiangCao/cLoops_supplementaryData/blob/master/examples/GSM1872886_GM12878_CTCF_ChIA-PET_chr21_hg38.bedpe.gz)，或者小鼠chr19上的数据进行快速处理,测试软件是否正常，或者数据的质量
+
+    cLoops -f human_chr21.bedpe.gz -o human_chr21 -eps 2000 -minPts 20 -w 1 -j 1 -s 1
+
+## 4.输出格式及格式转换
+
+##### 输出文件中有.loop文件，格式如下：
+
+
+参数名|意义
+------|---
+loopId|loop的ID，例如chr1-chr1-1
+ES|loop的富集值，是loop中观测的PETs与附近平移区域的平均PETs的比值
+FDR|loop的FDR值
+binomal_p-value|binomal test的p值
+distance|loop的anchors中心点距离
+hypergeometric_local_FDR|hypergemetric test中的FDR值
+hypergeometric_p-value|hypergemetric test中的p值
+iva|anchor A的基因组区域，例如chr1:5000-10000
+ivb|anchor B的基因组区域
+poisson_p-value|poisson test中的p值
+ra|在anchor A区域中的单端reads数量
+rab|loop中的PET数量
+rb|在anchor B区域中的单端reads数量
+poisson_p-value_corrected|poisson test中修正的p值
+binomal_p-value_corrected|binomal test中修正的p值
+hypergeometric_p-value_corrected|hypergemetric test中修正的p值
+significant|loop显著值，1.0是显著的，0.0是不显著的
+
+### 文件转化
+
+##### 通常我们可能需要将.loop文件转化成bed，bedpe格式，我们可以选择其中的***iva***,***ivb***直接分解转化相应的bed，bedpe格式
+
+### 其他输出文件
+
+文件类型|意义
+--------|---
+.jd|原始的Pair reads的二进制储存文件，可用于jd2washU或者jd2juicer
+disCutoff.pdf|相应eps下，self-ligation和inter-ligation的PETs分布示意图
+juicebox.txt|可用juiceBox中，标记找到的loops
+washU.txt|将loops转化成可用于washU epigenome browser中tracks
+
