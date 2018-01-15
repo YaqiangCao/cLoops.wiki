@@ -75,11 +75,10 @@ k. -cut/CUT
 首先去除数据中中噪音数据点的距离，默认值是0，通过数据估计得到相应cutoff值。
 
 ## 测试:
-
-#### 通常我们选择[人类chr21上的数据](https://github.com/YaqiangCao/cLoops_supplementaryData/blob/master/examples/GSM1872886_GM12878_CTCF_ChIA-PET_chr21_hg38.bedpe.gz)，或者小鼠chr19上的数据进行快速处理,测试软件是否正常，或者数据的质量
-
-    cLoops -f human_chr21.bedpe.gz -o human_chr21 -eps 2000 -minPts 20 -w 1 -j 1 -s 1
-
+通常我们选择[人类chr21上的数据](https://github.com/YaqiangCao/cLoops_supplementaryData/blob/master/examples/GSM1872886_GM12878_CTCF_ChIA-PET_chr21_hg38.bedpe.gz)，或者小鼠chr19上的数据测试一下数据的质量或者根据测序深度调整一下minPts的设置:
+```
+cLoops -f human_chr21.bedpe.gz -o human_chr21 -eps 2000 -minPts 20 -w 1 -j 1 -s 1
+```  
 ## 4.输出格式及格式转换
 
 ##### 输出文件中有.loop文件，格式如下：
