@@ -1,7 +1,9 @@
 <img src="https://github.com/YaqiangCao/cLoops/blob/master/cLoops.png" width="100%" alt="Overview">
 
-# 什么是cLoops 
-cLoops (see loops) 是一个快速寻找3D染色体高通量数据(例如ChIA-PET,Hi-ChIP,Hi-C)中高精度相互作用区域的软件，相比以往类似的软件，我们的速度快，精确度高，不需要GPU。
+# cLoops简介 
+cLoops (see loops) 是一个快速寻找3D染色体高通量数据(例如ChIA-PET,Hi-ChIP,Hi-C)中高精度相互作用区域（loops）的软件，相比类似的软件，我们的速度快，精确度高，不需要GPU。
+如果您觉得cLoops有用，请引用我们的文章：
+### cLoops: a clustering based loops calling method for ChIA-PET, HiChIP and Hi-C ###   
 
 # cLoops算法流程图 
 <img src="https://github.com/YaqiangCao/cLoops/blob/master/workflow.png" width="100%" alt="Overview">
@@ -9,7 +11,7 @@ cLoops (see loops) 是一个快速寻找3D染色体高通量数据(例如ChIA-PE
 ## 1.安装
 在安装cLoops前， 请分别安装好依赖包：
 从github下载，安装到目的目录下，仅支持linux版本：
-````
+```
 wget https://github.com/YaqiangCao/cLoops/archive/0.5.tar.gz -O cLoops.tar.gz
 tar xvzf cLoops.tar.gz
 cd cLoops-0.5
