@@ -2,16 +2,18 @@
 
 # cLoops简介 
 cLoops (see loops) 是一个快速寻找3D染色体高通量数据(例如ChIA-PET,Hi-ChIP,Hi-C)中高精度相互作用区域（loops）的软件，相比类似的软件，我们的速度快，精确度高，不需要GPU。可以从[YaqiangCao cLoops](https://github.com/YaqiangCao/cLoops)得到开发者版本或者[Hanlab cLoops](https://github.com/han-lab/cLoops)得到稳定发布版本。     
+
 如果您觉得cLoops有用，请引用我们的文章：
 ### cLoops: a clustering based loops calling method for ChIA-PET, HiChIP and Hi-C ###   
-如果需要帮忙调试参数或者提供相关意见，请在[cLoops issue](https://github.com/YaqiangCao/cLoops/issues)中提出；如果需要合作分析，请先联系caoyaqiang@picb.ac.cn。
+
+如果需要帮忙调试参数或者提供相关意见，请在[cLoops issue](https://github.com/YaqiangCao/cLoops/issues)中提出；如果需要合作分析，请先联系caoyaqiang@picb.ac.cn。    
 
 # cLoops算法流程图 
 <img src="https://github.com/YaqiangCao/cLoops/blob/master/workflow.png" width="100%" alt="Overview">
 
 ## 1.安装
-在安装cLoops前， 请分别安装好依赖包：
-从github下载，安装到目的目录下，仅支持linux版本：
+在安装cLoops前， 请分别安装好依赖包：[scipy](https://www.scipy.org/),[numpy](http://www.numpy.org/), [seaborn](https://seaborn.pydata.org/), [pandas](http://pandas.pydata.org/) and [joblib](https://pythonhosted.org/joblib/)。 如果安装scipy遇到困难，请参考[Anaconda](https://docs.continuum.io/anaconda/) 或者 [SAGE](http://www.sagemath.org/)。
+目前cLoops仅支持linux版本以及支持bash的macOS。
 ```
 wget https://github.com/YaqiangCao/cLoops/archive/0.5.tar.gz -O cLoops.tar.gz
 tar xvzf cLoops.tar.gz
