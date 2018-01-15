@@ -31,7 +31,7 @@ run run.sh
 
 ## 3.参数及数据测试
 
-## cLoops的使用：
+## 使用cLoops 
 可以通过cLoops -h查看所有选项设置，下面我们讲解一下一些关键参数。    
 
 例如:
@@ -39,7 +39,7 @@ run run.sh
 cLoops -f my_data.bedpe.gz -o my_data_prefix -eps 2000 -minPts 25
 ```     
 
-### 必要参数：
+### 必要参数
 a. -f/FNIN   
 输入需要处理的[bedpe格式](http://bedtools.readthedocs.io/en/latest/content/general-usage.html)的PETs文件（gzip压缩的也可以）-f A.bedpe.gz ; 或者是技术重复或生物重复的数据 -f A.bedpe.gz,B.bedpe.gz,C.bedpe.gz
 
@@ -74,15 +74,14 @@ j. -s/TMP
 k. -cut/CUT
 首先去除数据中中噪音数据点的距离，默认值是0，通过数据估计得到相应cutoff值。
 
-## 测试:
-通常我们选择[人类chr21上的数据](https://github.com/YaqiangCao/cLoops_supplementaryData/blob/master/examples/GSM1872886_GM12878_CTCF_ChIA-PET_chr21_hg38.bedpe.gz)，或者小鼠chr19上的数据测试一下数据的质量或者根据测序深度调整一下minPts的设置:
+## 测试及调参   
+通常我们选择[人类chr21上的数据](https://github.com/YaqiangCao/cLoops_supplementaryData/blob/master/examples/GSM1872886_GM12878_CTCF_ChIA-PET_chr21_hg38.bedpe.gz)，或者小鼠chr19上的数据测试一下数据的质量或者根据测序深度调整一下minPts的设置，由于测试数据是ChIA—PET数据，cLoops可以直接估计eps:
 ```
-cLoops -f human_chr21.bedpe.gz -o human_chr21 -eps 2000 -minPts 20 -w 1 -j 1 -s 1
+cLoops -f human_chr21.bedpe.gz -o human_chr21 -minPts 5 -w 1 -j 1 -s 1
 ```  
 ## 4.输出格式及格式转换
 
-##### 输出文件中有.loop文件，格式如下：
-
+输出文件中有.loop文件，格式如下：
 
 参数名|意义
 ------|---
@@ -106,14 +105,13 @@ significant|loop显著值，1.0是显著的，0.0是不显著的
 
 ### 文件转化
 
-##### 通常我们可能需要将.loop文件转化成bed，bedpe格式，我们可以选择其中的***iva***,***ivb***直接分解转化相应的bed，bedpe格式
+我们可能需要将.loop文件转化成bed，bedpe格式，我们可以选择其中的***iva***,***ivb***直接分解转化相应的bed，bedpe格式。或是选项中-j 1的时候，带有juicebox.txt后缀名文件的前六列即可当做一个bedpe文件，然后使用bedtools等进行和其他数据得比较。
 
 ### 其他输出文件
 
 文件类型|意义
 --------|---
-.jd|原始的Pair reads的二进制储存文件，可用于jd2washU或者jd2juicer
-disCutoff.pdf|相应eps下，self-ligation和inter-ligation的PETs分布示意图
-juicebox.txt|可用juiceBox中，标记找到的loops
-washU.txt|将loops转化成可用于washU epigenome browser中tracks
-
+.jd|PETs二维坐标的二进制储存文件，可用于jd2washU或者jd2juicer
+disCutoff.pdf|相应eps下，self-ligation和inter-ligation的PETs距离分布示意图
+juicebox.txt|可用juiceBox中显示loops
+washU.txt|可用于washU epigenome browser中显示loops
