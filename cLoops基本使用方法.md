@@ -141,3 +141,6 @@ cLoops -f GSM1872886_GM12878_CTCF_ChIA-PET_chr21_hg38.bedpe.gz -o chiapet -w 1 -
  wget https://github.com/YaqiangCao/cLoops_supplementaryData/blob/master/examples/GSM1551552_GM12878_HiC_chr21_hg38.bedpe.gz
  cLoops -f GSM1551552_GM12878_HiC_chr21_hg38.bedpe.gz -o hic -w 1 -j 1 -s 1 -eps 2000,4000,6000,8000,10000 -minPts 30 -s 1 -hic 1
 ```   
+
+### 其他
+我们正在针对[GRID-seq](https://www.nature.com/articles/nbt.3968) 以及[Capture Hi-C](https://www.nature.com/articles/ng.3286)做一些算法适配以及调参，希望能很快推出可用版本。
