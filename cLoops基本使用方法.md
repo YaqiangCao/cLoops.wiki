@@ -136,11 +136,11 @@ cLoops -f GSM1872886_GM12878_CTCF_ChIA-PET_chr21_hg38.bedpe.gz -o chiapet -w 1 -
 ```
 
 ### c. Hi-C数据      
-我们提供了GM12878 Hi-C，只取了mapping在hg38的chr21数据，测试下面代码来找loops。
+我们提供了GM12878 Hi-C，只取了mapping在hg38的chr21数据，使用下面代码来找loops。
 ```
  wget https://github.com/YaqiangCao/cLoops_supplementaryData/blob/master/examples/GSM1551552_GM12878_HiC_chr21_hg38.bedpe.gz
  cLoops -f GSM1551552_GM12878_HiC_chr21_hg38.bedpe.gz -o hic -w 1 -j 1 -s 1 -eps 2000,4000,6000,8000,10000 -minPts 30 -s 1 -hic 1
 ```   
 
 ### 其他
-我们正在针对[GRID-seq](https://www.nature.com/articles/nbt.3968) 以及[Capture Hi-C](https://www.nature.com/articles/ng.3286)做一些算法适配以及调参，希望能很快推出可用版本。
+我们正在针对[GRID-seq](https://www.nature.com/articles/nbt.3968) 以及[Capture Hi-C](https://www.nature.com/articles/ng.3286)做一些算法适配以及调参，希望能很快推出可用版本。如果您开发的测序方法得到的heatmap类似于ChIA-PET, HiChIP和Hi-C，通过调整**minPts** 和**eps** 理论上也可以适用，如果需要合作调参或适配算法，请先联系caoyaqiang@picb.ac.cn。
