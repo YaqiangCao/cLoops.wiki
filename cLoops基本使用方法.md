@@ -119,7 +119,7 @@ washU.txt|可用于washU epigenome browser中显示loops
 ## 5.示例
 下面所有BEDPE文件，处理的结果，以及log文件都可以在[样例](https://github.com/YaqiangCao/cLoops_supplementaryData/tree/master/examples)中找到。
 
-a. ChIA-PET数据    
+### a. ChIA-PET数据    
 我们提供了一个来自GM12878 CTCF ChIA-PET ([GSM1872886](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1872886))的测试数据，只取了hg38上chr21的数据。***eps***可以自动估计，***minPts***默认是5，***-w***选项能够产生用于[washU epigenome browser](http://epigenomegateway.wustl.edu/browser/)可视化文件，***-j***选项将产生在[Juicebox](https://github.com/theaidenlab/juicebox)可视化文件。
 ```   
 wget https://github.com/YaqiangCao/cLoops/blob/master/examples/GSM1872886_GM12878_CTCF_ChIA-PET_chr21_hg38.bedpe.gz
@@ -127,7 +127,7 @@ cLoops -f GSM1872886_GM12878_CTCF_ChIA-PET_chr21_hg38.bedpe.gz -o chiapet -w 1 -
 ```   
 对于具有sharp峰型的ChIA-PET数据，像这里的CTCF，你可以得到inter-ligation和self-ligation PETs的[距离分布示意图](https://github.com/YaqiangCao/cLoops_supplementaryData/blob/master/examples/chiapet_disCutoff.pdf)。如果你实验的结果不像这种通过自动估计的***eps***的结果，可能你的ChIA-PET数据是宽峰型的（像H3K27ac），请使用一条染色体较小的数据（人类chr21或者小鼠chr19），设置一系列***eps***测试数据，然后选择能产生区分距离分布比较好的最小***eps***，或者直接设置成-esp 2000,5000。
 
-2. HiChIP数据     
+### b. HiChIP数据     
 我们提供了两个生物重复的GM12878 cohesin HiChIP数据，只取了hg38上chr21数据，使用下面的代码找loops。***-s***选项能产生中间文件，可以用来做[deLoop](deLoop)，[jd2washU](jd2washU)(BEDTOOLS needed), [jd2juice](jd2juice)(Juicer needed), [jd2fingerprint](jd2fingerprint)和[jd2saturation](jd2saturation)分析。***-hic***选项用来设置类似Hi-C数据的cutoff，如上面提及。
 ```
  wget https://github.com/YaqiangCao/cLoops_supplementaryData/blob/master/examples/GSE80820_GM12878_cohesin_HiChIP_chr21_hg38_bio1.bedpe.gz
@@ -135,7 +135,7 @@ cLoops -f GSM1872886_GM12878_CTCF_ChIA-PET_chr21_hg38.bedpe.gz -o chiapet -w 1 -
  cLoops -f GSE80820_GM12878_cohesin_HiChIP_chr21_hg38_bio1.bedpe.gz,GSE80820_GM12878_cohesin_HiChIP_chr21_hg38_bio2.bedpe.gz -o hichip -eps 1000,2000,4000,6000,8000,10000 -minPts 50 -s 1 -hic 1 -w 1 -j 1
 ```
 
-3. Hi-C数据      
+### c. Hi-C数据      
 我们提供了GM12878 Hi-C，只取了mapping在hg38的chr21数据，测试下面代码来找loops。
 ```
  wget https://github.com/YaqiangCao/cLoops_supplementaryData/blob/master/examples/GSM1551552_GM12878_HiC_chr21_hg38.bedpe.gz
