@@ -10,10 +10,6 @@ cLoops (see loops) 是一个快速寻找3D染色体高通量数据(例如ChIA-PE
 如果需要帮忙调试参数或者提供相关意见，请在[cLoops issue](https://github.com/YaqiangCao/cLoops/issues)中提出；如果需要合作分析，请先联系caoyaqiang@picb.ac.cn。    
 
 ------
-## cLoops算法流程图 
-<img src="https://github.com/YaqiangCao/cLoops/blob/master/pngs/workflow.png" width="100%" alt="Overview">
-
-------
 ## 1.安装
 在安装cLoops前， 请分别安装好依赖包：[scipy](https://www.scipy.org/),[numpy](http://www.numpy.org/), [seaborn](https://seaborn.pydata.org/), [pandas](http://pandas.pydata.org/) and [joblib](https://pythonhosted.org/joblib/)。 如果安装scipy遇到困难，请参考[Anaconda](https://docs.continuum.io/anaconda/) 或者 [SAGE](http://www.sagemath.org/)。
 目前cLoops仅支持linux以及支持bash的macOS。
