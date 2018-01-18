@@ -1,6 +1,7 @@
 <img src="https://github.com/YaqiangCao/cLoops/blob/master/pngs/cLoops.png" width="100%" alt="Overview">
 
-# cLoops简介 
+------
+## cLoops简介 
 cLoops (see loops) 是一个快速寻找3D染色体高通量数据(例如ChIA-PET,Hi-ChIP,Hi-C)中高精度相互作用区域（loops）的软件，相比类似的软件，我们的速度快，精确度高，不需要GPU。可以从[YaqiangCao cLoops](https://github.com/YaqiangCao/cLoops)得到开发者版本或者[Hanlab cLoops](https://github.com/han-lab/cLoops)得到稳定发布版本。     
 
 如果您觉得cLoops有用，请引用我们的文章：
@@ -8,9 +9,11 @@ cLoops (see loops) 是一个快速寻找3D染色体高通量数据(例如ChIA-PE
 
 如果需要帮忙调试参数或者提供相关意见，请在[cLoops issue](https://github.com/YaqiangCao/cLoops/issues)中提出；如果需要合作分析，请先联系caoyaqiang@picb.ac.cn。    
 
-# cLoops算法流程图 
+------
+## cLoops算法流程图 
 <img src="https://github.com/YaqiangCao/cLoops/blob/master/pngs/workflow.png" width="100%" alt="Overview">
 
+------
 ## 1.安装
 在安装cLoops前， 请分别安装好依赖包：[scipy](https://www.scipy.org/),[numpy](http://www.numpy.org/), [seaborn](https://seaborn.pydata.org/), [pandas](http://pandas.pydata.org/) and [joblib](https://pythonhosted.org/joblib/)。 如果安装scipy遇到困难，请参考[Anaconda](https://docs.continuum.io/anaconda/) 或者 [SAGE](http://www.sagemath.org/)。
 目前cLoops仅支持linux以及支持bash的macOS。
@@ -22,6 +25,7 @@ python setup.py install
 ```
 如果要安装cLoops到特定目录，请参考[这里](https://docs.python.org/2/install/index.html)。
 
+------
 ## 2.测试安装
 ```
 cd examples
@@ -29,9 +33,10 @@ run run.sh
 ```  
 如果测试数据处理没有报错，即可正常使用。
 
+------
 ## 3.参数及数据测试
 
-## 使用cLoops 
+### 使用cLoops 
 可以通过cLoops -h查看所有选项设置，下面我们讲解一下一些关键参数。    
 
 例如:
@@ -78,7 +83,9 @@ k. -cut/CUT
 通常我们选择[人类chr21上的数据](https://github.com/YaqiangCao/cLoops_supplementaryData/blob/master/examples/GSM1872886_GM12878_CTCF_ChIA-PET_chr21_hg38.bedpe.gz)，或者小鼠chr19上的数据测试一下数据的质量或者根据测序深度调整一下**minPts**的设置，由于测试数据是ChIA—PET数据，cLoops可以直接估计eps:
 ```
 cLoops -f human_chr21.bedpe.gz -o human_chr21 -minPts 5 -w 1 -j 1 -s 1
-```  
+```
+
+------
 ## 4.输出格式及格式转换     
 
 输出文件中有.loop文件，格式如下：
@@ -116,6 +123,7 @@ disCutoff.pdf|相应eps下，self-ligation和inter-ligation的PETs距离分布�
 juicebox.txt|可用juiceBox中显示loops
 washU.txt|可用于washU epigenome browser中显示loops
 
+------
 ## 5.示例
 下面所有BEDPE文件，处理的结果，以及log文件都可以在[样例](https://github.com/YaqiangCao/cLoops_supplementaryData/tree/master/examples)中找到。
 
@@ -153,5 +161,6 @@ jd2washU -d chiapet -o chiapet
  cLoops -f GSM1551552_GM12878_HiC_chr21_hg38.bedpe.gz -o hic -w 1 -j 1 -s 1 -eps 2000,4000,6000,8000,10000 -minPts 30 -s 1 -hic 1
 ```   
 
-### 其他
+------
+## 其他数据
 我们正在针对[GRID-seq](https://www.nature.com/articles/nbt.3968) 以及[Capture Hi-C](https://www.nature.com/articles/ng.3286)做一些算法适配以及调参，希望能很快推出可用版本。如果您开发的测序方法得到的heatmap类似于ChIA-PET, HiChIP和Hi-C，通过调整**minPts** 和**eps** 理论上也可以适用，如果需要合作调参或适配算法，请先联系caoyaqiang@picb.ac.cn。
