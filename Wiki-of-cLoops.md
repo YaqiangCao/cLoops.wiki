@@ -1,2 +1,0 @@
-Welcome to the cLoops wiki!
-Refer to [README](https://github.com/YaqiangCao/cLoops) for basic usage and here is a Chinese version of [guide](https://github.com/YaqiangCao/cLoops/wiki/cLoops%E5%9F%BA%E6%9C%AC%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95). 
