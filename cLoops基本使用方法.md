@@ -135,6 +135,7 @@ cLoops -f GSM1872886_GM12878_CTCF_ChIA-PET_chr21_hg38.bedpe.gz -o chiapet -w 1 -
 jd2washU -d chiapet -o chiapet       
 ```   
 辅以相应的ChIP-seq等数据，可以得到例如下图的可视化结果：
+<img src="https://github.com/YaqiangCao/cLoops/blob/master/pngs/chiapet_washU.png" width="100%" alt="Overview">
 
 
 ### b. HiChIP数据     
