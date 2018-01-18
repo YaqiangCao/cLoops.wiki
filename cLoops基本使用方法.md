@@ -105,7 +105,7 @@ significant|loop显著值，1.0是显著的，0.0是不显著的
 
 ### 文件转化
 
-我们可能需要将.loop文件转化成bed，bedpe格式，我们可以选择其中的***iva***,***ivb***直接分解转化相应的bed，bedpe格式。或是选项中-j 1的时候，带有juicebox.txt后缀名文件的前六列即可当做一个bedpe文件，然后使用bedtools等进行和其他数据得比较。
+我们可能需要将.loop文件转化成BED，BEDPE格式，我们可以选择其中的**iva**,**ivb**直接分解转化相应的BED，BEDPE格式。或是选项中-j 1的时候，带有juicebox.txt后缀名文件的前六列即可当做一个bedpe文件，然后使用bedtools等进行和其他数据得比较。
 
 ### 其他输出文件
 
