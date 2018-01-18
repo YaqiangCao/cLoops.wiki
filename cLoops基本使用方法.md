@@ -147,15 +147,21 @@ jd2washU -d chiapet -o chiapet
 
 
 ### b. HiChIP数据     
-我们提供了两个生物重复的GM12878 cohesin HiChIP数据，只取了hg38上chr21数据，使用下面的代码找loops。**-s**选项能产生中间文件，可以用来做[deLoop](deLoop)，[jd2washU](jd2washU)(BEDTOOLS needed), [jd2juice](jd2juice)(Juicer needed), [jd2fingerprint](jd2fingerprint)和[jd2saturation](jd2saturation)分析。**-hic**选项用来设置类似Hi-C数据的cutoff，如上面提及。
+我们提供了两个生物重复的GM12878 cohesin HiChIP数据，只取了hg38上chr21数据，使用如下参数找loops。**-hic 1**选项用来设置类似Hi-C数据的cutoff，如上面提及。
 ```
  wget https://github.com/YaqiangCao/cLoops_supplementaryData/blob/master/examples/GSE80820_GM12878_cohesin_HiChIP_chr21_hg38_bio1.bedpe.gz
  wget https://github.com/YaqiangCao/cLoops_supplementaryData/blob/master/examples/GSE80820_GM12878_cohesin_HiChIP_chr21_hg38_bio2.bedpe.gz
  cLoops -f GSE80820_GM12878_cohesin_HiChIP_chr21_hg38_bio1.bedpe.gz,GSE80820_GM12878_cohesin_HiChIP_chr21_hg38_bio2.bedpe.gz -o hichip -eps 1000,2000,4000,6000,8000,10000 -minPts 50 -s 1 -hic 1 -w 1 -j 1
 ```
+对于HiC和HiChIP数据，我们推荐使用Juicebox进行可视化，可以通过我们的jd2juice将中间文件转换成.hic文件：
+```
+jd2juice -d hichip -o hichip -org hg38 
+``` 
+调整一下Juicebox的Resolution，Color Range以及只在右上角显示loops即可得到如下结果, Hi-C的较为类似。需要注意的是，由于Juicebox的resolution的问题，例如最小5k的情况下，有些anchors比较小的loops会显示成一条线，因此我们不推荐用Juicebox显示ChIA-PET的结果。
+![](https://github.com/YaqiangCao/cLoops/blob/master/pngs/hichip_juicebox_example.png) 
 
 ### c. Hi-C数据      
-我们提供了GM12878 Hi-C，只取了mapping在hg38的chr21数据，使用下面代码来找loops。
+我们提供了GM12878 Hi-C，只取了mapping在hg38的chr21数据，使用下面代码来找loops，和HiChIP的差异不大。
 ```
  wget https://github.com/YaqiangCao/cLoops_supplementaryData/blob/master/examples/GSM1551552_GM12878_HiC_chr21_hg38.bedpe.gz
  cLoops -f GSM1551552_GM12878_HiC_chr21_hg38.bedpe.gz -o hic -w 1 -j 1 -s 1 -eps 2000,4000,6000,8000,10000 -minPts 30 -s 1 -hic 1
