@@ -25,7 +25,7 @@ python setup.py install
 ## 2.测试安装
 ```
 cd examples
-run run.sh
+sh run.sh
 ```  
 如果测试数据处理没有报错，即可正常使用。
 
