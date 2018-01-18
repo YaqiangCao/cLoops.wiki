@@ -71,7 +71,7 @@ i. -j/JUICE
 j. -s/TMP   
 保留数据处理中产生的中间文件，这些文件可用于一些我们的小scripts:jd2washU,jd2juice,jd2fingerprint,jd2saturation和deloops，默认值No; -s 1 开启存储。
 
-k. -cut/CUT
+k. -cut/CUT     
 首先去除数据中中噪音数据点的距离，默认值是0，通过数据估计得到相应cutoff值。
 
 ### 测试及调参   
@@ -79,7 +79,7 @@ k. -cut/CUT
 ```
 cLoops -f human_chr21.bedpe.gz -o human_chr21 -minPts 5 -w 1 -j 1 -s 1
 ```  
-## 4.输出格式及格式转换
+## 4.输出格式及格式转换     
 
 输出文件中有.loop文件，格式如下：
 
@@ -103,11 +103,11 @@ binomal_p-value_corrected|binomal test中修正的p值
 hypergeometric_p-value_corrected|hypergemetric test中修正的p值
 significant|loop显著值，1.0是显著的，0.0是不显著的
 
-### 文件转化
+### 文件转化     
 
 我们可能需要将.loop文件转化成BED，BEDPE格式，我们可以选择其中的**iva**,**ivb**直接分解转化相应的BED，BEDPE格式。或是选项中-j 1的时候，带有juicebox.txt后缀名文件的前六列即可当做一个bedpe文件，然后使用bedtools等进行和其他数据得比较。
 
-### 其他输出文件
+### 其他输出文件     
 
 文件类型|意义
 --------|---
@@ -125,10 +125,17 @@ washU.txt|可用于washU epigenome browser中显示loops
 wget https://github.com/YaqiangCao/cLoops/blob/master/examples/GSM1872886_GM12878_CTCF_ChIA-PET_chr21_hg38.bedpe.gz
 cLoops -f GSM1872886_GM12878_CTCF_ChIA-PET_chr21_hg38.bedpe.gz -o chiapet -w 1 -j 1 -s 1
 ```   
-对于具有sharp峰型的ChIA-PET数据，像这里的CTCF，你可以得到inter-ligation和self-ligation PETs的距离分布示意图如下   
+对于具有sharp峰型的ChIA-PET数据，像这里的CTCF，你可以得到inter-ligation和self-ligation PETs的距离分布示意图如下。非常理想的情况，即两个距离分布能很好的分开。   
 <img src="https://github.com/YaqiangCao/cLoops/blob/master/pngs/chiapet_disCutoff.png" width="100%" alt="Overview">
 
-如果你实验的结果不像这种通过自动估计的**eps**的结果，可能你的ChIA-PET数据是宽峰型的（像H3K27ac），请使用一条染色体较小的数据（人类chr21或者小鼠chr19），设置一系列**eps**测试数据，然后选择能产生区分距离分布比较好的最小**eps**，或者直接设置成-esp 2000,5000。
+如果您实验的结果不像这种通过自动估计的**eps**的结果，可能你的ChIA-PET数据是宽峰型的（像H3K27ac）或者精度不够，请使用一条染色体较小的数据（人类chr21或者小鼠chr19），设置一系列**eps**测试数据，然后选择能产生区分距离分布比较好的最小**eps**，或者直接设置成-esp 2000,5000。
+
+对于ChIA-PET数据，我们推荐使用washU进行可视化，可以通过我们的jd2washU将中间坐标文件转换成其track, jd2washU需要环境中存在[bedtools](http://bedtools.readthedocs.io/en/latest/),[bgzip & tabix](http://www.htslib.org/doc/tabix.html)。
+```
+jd2washU -d chiapet -o chiapet       
+```   
+辅以相应的ChIP-seq等数据，可以得到例如下图的可视化结果：
+
 
 ### b. HiChIP数据     
 我们提供了两个生物重复的GM12878 cohesin HiChIP数据，只取了hg38上chr21数据，使用下面的代码找loops。**-s**选项能产生中间文件，可以用来做[deLoop](deLoop)，[jd2washU](jd2washU)(BEDTOOLS needed), [jd2juice](jd2juice)(Juicer needed), [jd2fingerprint](jd2fingerprint)和[jd2saturation](jd2saturation)分析。**-hic**选项用来设置类似Hi-C数据的cutoff，如上面提及。
